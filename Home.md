@@ -3,7 +3,7 @@
 ## Integrantes
 
 - Diego Alejandro Gómez
-- Agregar demás integrantes si corresponde
+
 
 ## Descripción del proyecto
 
@@ -62,3 +62,28 @@ perf/
 
 defectos.md
 README.md
+```
+
+## Alcance
+
+Las pruebas se enfocaron principalmente en el endpoint `POST /register`, evaluando:
+
+* Tiempo de respuesta.
+* Cantidad de solicitudes procesadas.
+* Throughput.
+* Errores técnicos.
+* Resultados de negocio.
+* Comportamiento ante incremento de usuarios virtuales.
+* Comportamiento durante ejecuciones prolongadas.
+* Recuperación después de escenarios de carga.
+* Automatización de las pruebas mediante CI.
+
+## Resultado general
+
+Las pruebas mostraron que el servicio mantiene tiempos de respuesta bajos durante escenarios de carga moderada y estrés, pero presenta problemas durante ejecuciones prolongadas.
+
+El principal hallazgo se produjo durante la prueba **Soak**, donde después de aproximadamente 36 minutos comenzaron a presentarse timeouts y posteriormente el servicio dejó de estar disponible temporalmente.
+
+También se detectaron algunos errores de conexión durante la prueba **Load**, aunque estuvieron por debajo del umbral establecido.
+
+Los hallazgos se documentan detalladamente en la página de gestión de defectos.
